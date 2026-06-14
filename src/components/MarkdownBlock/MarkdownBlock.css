@@ -1,0 +1,141 @@
+/* ─── Inline code ──────────────────────────────────── */
+.md-inline-code {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.80);
+}
+
+/* ─── Code block ───────────────────────────────────── */
+.md-code-block {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 4px 0;
+  overflow-x: auto;
+  position: relative;
+}
+.md-code-block code {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: pre;
+}
+.md-code-lang {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Links ────────────────────────────────────────── */
+.md-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 0.2s, color 0.2s;
+}
+.md-link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.60);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ─── Lists ────────────────────────────────────────── */
+.md-list {
+  margin: 4px 0;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.md-list li {
+  margin: 2px 0;
+}
+
+/* ─── Tables ───────────────────────────────────────── */
+.md-table-wrap {
+  overflow-x: auto;
+  margin: 6px 0;
+}
+.md-table {
+  border-collapse: collapse;
+  font-size: 11px;
+  width: 100%;
+}
+.md-table th,
+.md-table td {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 4px 8px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.80);
+}
+.md-table th {
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.70);
+}
+
+/* ─── Blockquote ───────────────────────────────────── */
+.md-blockquote {
+  border-left: 3px solid rgba(255, 255, 255, 0.20);
+  margin: 4px 0;
+  padding: 4px 10px;
+  color: rgba(255, 255, 255, 0.50);
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ─── Image ────────────────────────────────────────── */
+.md-img-wrap {
+  display: block;
+  margin: 4px 0;
+}
+.md-img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* ─── Paragraphs inside markdown ───────────────────── */
+.md-msg p {
+  margin: 2px 0;
+}
+.md-msg p:first-child {
+  margin-top: 0;
+}
+.md-msg p:last-child {
+  margin-bottom: 0;
+}
+.md-msg strong {
+  color: rgba(255, 255, 255, 0.90);
+  font-weight: 600;
+}
+.md-msg em {
+  color: rgba(255, 255, 255, 0.70);
+}
+
+/* ─── Headings ─────────────────────────────────────── */
+.md-msg h1,
+.md-msg h2,
+.md-msg h3,
+.md-msg h4 {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  margin: 6px 0 3px;
+}
+.md-msg h1 { font-size: 14px; }
+.md-msg h2 { font-size: 13px; }
+.md-msg h3 { font-size: 12px; }
+.md-msg h4 { font-size: 12px; }
+
+/* ─── Horizontal rule ──────────────────────────────── */
+.md-msg hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 6px 0;
+}

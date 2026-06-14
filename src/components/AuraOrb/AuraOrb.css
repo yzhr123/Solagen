@@ -1,0 +1,649 @@
+/* ─── Container ────────────────────────────────────────── */
+.aura-orb-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: justify-content 0.35s ease;
+}
+
+/* Default: orb centered */
+.aura-orb-container.mode-idle {
+  justify-content: center;
+}
+
+/* Input mode: orb near top, input below */
+.aura-orb-container.mode-input {
+  justify-content: flex-start;
+  padding-top: 28px;
+  gap: 12px;
+}
+
+/* Config mode: still centered */
+.aura-orb-container.mode-config {
+  justify-content: center;
+}
+
+/* Chat open: messages take flex space, orb stays centered in remaining */
+.aura-orb-container.mode-chat-open {
+  justify-content: flex-start;
+}
+
+/* Pomodoro mode: orb centered, timer panel overlays via absolute position */
+.aura-orb-container.mode-pomodoro,
+.aura-orb-container.mode-task {
+  justify-content: center;
+}
+
+/* ─── Spacer when chat is open ────────────────────────── */
+.aura-orb-spacer {
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ─── Main glass sphere ───────────────────────────────── */
+.aura-orb {
+  position: relative;
+  border-radius: 50%;
+  cursor: grab;
+  transform-style: preserve-3d;
+  flex-shrink: 0;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(220, 235, 255, 0.55) 18%,
+      rgba(180, 210, 255, 0.30) 38%,
+      rgba(130, 170, 250, 0.18) 55%,
+      rgba(90, 120, 210, 0.10) 72%,
+      rgba(50, 70, 140, 0.04) 88%,
+      rgba(10, 15, 30, 0.02) 100%
+    );
+
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-right-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 8px 40px rgba(100, 150, 255, 0.20),
+    0 2px 10px rgba(100, 150, 255, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 0 80px rgba(100, 150, 255, 0.06);
+
+  transition: box-shadow 0.5s ease, width 0.35s ease, height 0.35s ease;
+}
+.aura-orb:hover {
+  box-shadow:
+    0 12px 56px rgba(100, 150, 255, 0.35),
+    0 4px 20px rgba(100, 150, 255, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.60),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+    0 0 100px rgba(100, 150, 255, 0.12);
+}
+.aura-orb:active {
+  cursor: grabbing;
+}
+
+/* ─── Theme: 琥珀 / 熔金 ───────────────────────────── */
+.aura-orb.style-amber {
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 248, 235, 0.95) 0%,
+      rgba(255, 225, 180, 0.55) 18%,
+      rgba(255, 200, 130, 0.30) 38%,
+      rgba(255, 170, 80, 0.18) 55%,
+      rgba(220, 130, 40, 0.10) 72%,
+      rgba(160, 80, 20, 0.04) 88%,
+      rgba(80, 30, 0, 0.02) 100%
+    );
+  border-color: rgba(255, 210, 150, 0.35);
+  border-right-color: rgba(255, 190, 110, 0.12);
+  border-bottom-color: rgba(200, 130, 60, 0.08);
+  box-shadow:
+    0 8px 40px rgba(255, 180, 80, 0.22),
+    0 2px 10px rgba(255, 160, 60, 0.12),
+    inset 0 2px 0 rgba(255, 240, 210, 0.55),
+    inset 0 -1px 0 rgba(255, 200, 150, 0.12),
+    0 0 80px rgba(255, 180, 80, 0.08);
+}
+.aura-orb.style-amber:hover {
+  box-shadow:
+    0 12px 56px rgba(255, 180, 80, 0.38),
+    0 4px 20px rgba(255, 160, 60, 0.20),
+    inset 0 2px 0 rgba(255, 240, 210, 0.60),
+    inset 0 -1px 0 rgba(255, 200, 150, 0.15),
+    0 0 100px rgba(255, 180, 80, 0.14);
+}
+.aura-orb.style-amber .aura-orb-inner-glow {
+  background: radial-gradient(circle at 72% 78%,
+    rgba(255, 220, 160, 0.18) 0%, rgba(255, 180, 100, 0.08) 30%, transparent 65%);
+}
+.aura-orb.style-amber .aura-orb-crescent {
+  background: radial-gradient(ellipse at center,
+    rgba(255, 230, 180, 0.12) 0%, transparent 65%);
+}
+.aura-orb.style-amber ~ .aura-orb-ring {
+  border-color: rgba(255, 210, 150, 0.12);
+}
+
+/* ─── Theme: 暗夜星云 ──────────────────────────────── */
+.aura-orb.style-nebula {
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(245, 230, 255, 0.90) 0%,
+      rgba(210, 180, 255, 0.50) 18%,
+      rgba(170, 120, 240, 0.28) 38%,
+      rgba(130, 70, 200, 0.16) 55%,
+      rgba(90, 40, 150, 0.10) 72%,
+      rgba(50, 20, 90, 0.06) 88%,
+      rgba(10, 5, 30, 0.03) 100%
+    );
+  border-color: rgba(200, 180, 255, 0.25);
+  border-right-color: rgba(170, 140, 240, 0.10);
+  border-bottom-color: rgba(120, 90, 200, 0.06);
+  box-shadow:
+    0 8px 40px rgba(160, 100, 255, 0.22),
+    0 2px 10px rgba(140, 80, 240, 0.12),
+    inset 0 2px 0 rgba(230, 220, 255, 0.45),
+    inset 0 -1px 0 rgba(200, 180, 255, 0.10),
+    0 0 80px rgba(160, 100, 255, 0.08);
+}
+.aura-orb.style-nebula:hover {
+  box-shadow:
+    0 12px 56px rgba(160, 100, 255, 0.38),
+    0 4px 20px rgba(140, 80, 240, 0.20),
+    inset 0 2px 0 rgba(230, 220, 255, 0.50),
+    inset 0 -1px 0 rgba(200, 180, 255, 0.12),
+    0 0 100px rgba(160, 100, 255, 0.14);
+}
+.aura-orb.style-nebula .aura-orb-inner-glow {
+  background: radial-gradient(circle at 72% 78%,
+    rgba(210, 190, 255, 0.18) 0%, rgba(170, 130, 240, 0.08) 30%, transparent 65%);
+}
+.aura-orb.style-nebula .aura-orb-crescent {
+  background: radial-gradient(ellipse at center,
+    rgba(220, 200, 255, 0.12) 0%, transparent 65%);
+}
+.aura-orb.style-nebula ~ .aura-orb-ring {
+  border-color: rgba(200, 180, 255, 0.10);
+}
+
+/* ─── Theme: 冰晶 ────────────────────────────────────── */
+.aura-orb.style-ice-crystal {
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(230, 248, 255, 0.60) 18%,
+      rgba(190, 235, 255, 0.35) 38%,
+      rgba(140, 215, 250, 0.20) 55%,
+      rgba(90, 180, 230, 0.12) 72%,
+      rgba(50, 130, 200, 0.06) 88%,
+      rgba(10, 60, 120, 0.03) 100%
+    );
+  border-color: rgba(200, 240, 255, 0.40);
+  border-right-color: rgba(160, 220, 250, 0.15);
+  border-bottom-color: rgba(100, 180, 230, 0.08);
+  box-shadow:
+    0 8px 40px rgba(100, 200, 255, 0.25),
+    0 2px 10px rgba(80, 180, 240, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.70),
+    inset 0 -1px 0 rgba(200, 240, 255, 0.15),
+    0 0 80px rgba(100, 200, 255, 0.08);
+}
+.aura-orb.style-ice-crystal:hover {
+  box-shadow:
+    0 12px 56px rgba(100, 200, 255, 0.40),
+    0 4px 20px rgba(80, 180, 240, 0.20),
+    inset 0 2px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(200, 240, 255, 0.18),
+    0 0 100px rgba(100, 200, 255, 0.15);
+}
+.aura-orb.style-ice-crystal .aura-orb-inner-glow {
+  background: radial-gradient(circle at 72% 78%,
+    rgba(200, 240, 255, 0.22) 0%, rgba(160, 220, 250, 0.10) 30%, transparent 65%);
+}
+.aura-orb.style-ice-crystal .aura-orb-crescent {
+  background: radial-gradient(ellipse at center,
+    rgba(230, 248, 255, 0.15) 0%, transparent 65%);
+}
+.aura-orb.style-ice-crystal ~ .aura-orb-ring {
+  border-color: rgba(200, 240, 255, 0.12);
+}
+
+/* ─── Theme: Apple Glass ──────────────────────────── */
+.aura-orb.style-apple-glass {
+  /* Completely transparent — no fill; all visual depth comes from
+     backdrop-filter lens refraction + specular highlight layers */
+  background: transparent !important;
+
+  backdrop-filter: url(#apple-glass-lens) blur(1.5px) contrast(1.15) saturate(1.2);
+  -webkit-backdrop-filter: url(#apple-glass-lens) blur(1.5px) contrast(1.15) saturate(1.2);
+
+  /* Glass-edge refraction: bright specular on light-source side */
+  border-top-color: rgba(255, 255, 255, 0.50);
+  border-left-color: rgba(255, 255, 255, 0.35);
+  border-right-color: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(255, 255, 255, 0.02);
+
+  box-shadow:
+    /* Outer ambient glow — cool minimal */
+    0 8px 40px rgba(180, 210, 255, 0.10),
+    0 2px 12px rgba(160, 200, 255, 0.06),
+    /* Top-left edge specular (light entering glass) */
+    inset 2px 2px 4px rgba(255, 255, 255, 0.30),
+    /* Shallow top highlight */
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    /* Bottom-right internal reflection (warm bounce) */
+    inset -1px -1px 3px rgba(255, 240, 220, 0.08),
+    /* Wide subtle glow */
+    0 0 80px rgba(180, 210, 255, 0.04);
+}
+.aura-orb.style-apple-glass:hover {
+  box-shadow:
+    0 12px 56px rgba(180, 210, 255, 0.16),
+    0 4px 20px rgba(160, 200, 255, 0.10),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.40),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45),
+    inset -1px -1px 4px rgba(255, 240, 220, 0.10),
+    0 0 100px rgba(180, 210, 255, 0.08);
+}
+/* Highlight — none for completely clear glass */
+.aura-orb.style-apple-glass .aura-orb-highlight {
+  background: transparent;
+}
+/* Glint — none for completely clear glass */
+.aura-orb.style-apple-glass .aura-orb-glint {
+  background: transparent;
+}
+/* Inner glow — none for pure transparent glass */
+.aura-orb.style-apple-glass .aura-orb-inner-glow {
+  background: transparent;
+}
+/* Crescent — none for pure transparent glass */
+.aura-orb.style-apple-glass .aura-orb-crescent {
+  background: transparent;
+}
+.aura-orb.style-apple-glass ~ .aura-orb-ring {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Theme: Apple Glass · 流光 ────────────────────── */
+/* Builds on pure transparent Apple Glass + subtle flowing white light */
+
+.aura-orb.style-apple-glass-flow {
+  /* Completely transparent base */
+  background: transparent !important;
+
+  backdrop-filter: url(#apple-glass-lens) blur(1.5px) contrast(1.15) saturate(1.2);
+  -webkit-backdrop-filter: url(#apple-glass-lens) blur(1.5px) contrast(1.15) saturate(1.2);
+
+  border-top-color: rgba(255, 255, 255, 0.50);
+  border-left-color: rgba(255, 255, 255, 0.35);
+  border-right-color: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(255, 255, 255, 0.02);
+
+  box-shadow:
+    0 8px 40px rgba(180, 210, 255, 0.10),
+    0 2px 12px rgba(160, 200, 255, 0.06),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.30),
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    inset -1px -1px 3px rgba(255, 240, 220, 0.08),
+    0 0 80px rgba(180, 210, 255, 0.04);
+
+  /* Clip streaks inside the sphere */
+  overflow: hidden;
+}
+.aura-orb.style-apple-glass-flow:hover {
+  box-shadow:
+    0 12px 56px rgba(180, 210, 255, 0.16),
+    0 4px 20px rgba(160, 200, 255, 0.10),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.40),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45),
+    inset -1px -1px 4px rgba(255, 240, 220, 0.10),
+    0 0 100px rgba(180, 210, 255, 0.08);
+}
+
+/* Reset all sub-layers */
+.aura-orb.style-apple-glass-flow .aura-orb-crescent {
+  background: transparent;
+}
+
+/* ── Flow 1: Large bright cloud, slow majestic drift ── */
+.aura-orb.style-apple-glass-flow .aura-orb-inner-glow {
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+  background: radial-gradient(
+    ellipse at 40% 50%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.25) 25%,
+    rgba(255, 255, 255, 0.10) 45%,
+    transparent 65%
+  );
+  animation: flow-cloud1 16s ease-in-out infinite;
+  filter: blur(12px);
+}
+@keyframes flow-cloud1 {
+  0%   { transform: translate(0%, 0%)   scale(1.0); opacity: 0.0; }
+  8%   { transform: translate(10%, -15%) scale(1.1); opacity: 0.7; }
+  25%  { transform: translate(25%, -5%)  scale(0.9); opacity: 1.0; }
+  45%  { transform: translate(5%, 20%)   scale(1.2); opacity: 1.0; }
+  65%  { transform: translate(-15%, 10%) scale(0.8); opacity: 0.9; }
+  85%  { transform: translate(-25%, -10%) scale(1.1); opacity: 0.7; }
+  100% { transform: translate(-30%, -20%) scale(1.0); opacity: 0.0; }
+}
+
+/* ── Flow 2: Medium-wide glow, cross drift ── */
+.aura-orb.style-apple-glass-flow .aura-orb-highlight {
+  width: 60%;
+  height: 60%;
+  top: 30%;
+  left: 25%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 60% 40%,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.20) 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 70%
+  );
+  animation: flow-cloud2 13s ease-in-out infinite;
+  filter: blur(14px);
+}
+@keyframes flow-cloud2 {
+  0%   { transform: translate(0%, 0%)   scale(1.0); opacity: 0.0; }
+  12%  { transform: translate(-20%, 15%) scale(1.2); opacity: 0.6; }
+  30%  { transform: translate(-35%, -10%) scale(0.9); opacity: 1.0; }
+  50%  { transform: translate(-10%, -30%) scale(1.1); opacity: 0.9; }
+  70%  { transform: translate(15%, -15%) scale(0.8); opacity: 1.0; }
+  88%  { transform: translate(25%, 5%)   scale(1.0); opacity: 0.5; }
+  100% { transform: translate(30%, 15%)  scale(1.0); opacity: 0.0; }
+}
+
+/* ── Flow 3: Broad wash, slowest and softest ── */
+.aura-orb.style-apple-glass-flow .aura-orb-glint {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.15) 30%,
+    transparent 55%
+  );
+  animation: flow-cloud3 20s ease-in-out infinite;
+  filter: blur(16px);
+}
+@keyframes flow-cloud3 {
+  0%   { transform: translate(0%, 0%)   scale(1.0); opacity: 0.0; }
+  10%  { transform: translate(15%, 20%)  scale(0.8); opacity: 0.5; }
+  28%  { transform: translate(5%, 40%)   scale(1.2); opacity: 0.9; }
+  48%  { transform: translate(-15%, 25%) scale(0.9); opacity: 0.7; }
+  68%  { transform: translate(-25%, -5%) scale(1.1); opacity: 1.0; }
+  86%  { transform: translate(-10%, -25%) scale(0.9); opacity: 0.6; }
+  100% { transform: translate(0%, -30%)  scale(1.0); opacity: 0.0; }
+}
+
+.aura-orb.style-apple-glass-flow ~ .aura-orb-ring {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Layered glass effects ───────────────────────────── */
+.aura-orb-highlight {
+  position: absolute;
+  top: 5%; left: 10%;
+  width: 42%; height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.20) 40%, transparent 75%);
+  pointer-events: none;
+  transform: rotate(-18deg);
+  filter: blur(1px);
+}
+.aura-orb-glint {
+  position: absolute;
+  top: 12%; left: 18%;
+  width: 10%; height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(255,255,255,0.95) 0%, transparent 100%);
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+.aura-orb-inner-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 72% 78%,
+    rgba(200,225,255,0.18) 0%, rgba(160,200,255,0.08) 30%, transparent 65%);
+  pointer-events: none;
+}
+.aura-orb-crescent {
+  position: absolute;
+  bottom: 6%; left: 12%;
+  width: 55%; height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(230,240,255,0.12) 0%, transparent 65%);
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+/* ─── Orb wrapper (clipping boundary for activity dot) ── */
+.aura-orb-wrap {
+  position: relative;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+/* ─── Pomodoro countdown on orb (background timer) ──── */
+.aura-orb-pomodoro-time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 3;
+  letter-spacing: 2px;
+  line-height: 1;
+
+  /* Transparent glass text effect */
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── Activity dot ────────────────────────────────────── */
+.aura-orb-activity {
+  position: absolute;
+  /* center the dot exactly on the orb's circular edge at 45° (bottom-right) */
+  bottom: calc(14.64% - 4px);
+  right: calc(14.64% - 4px);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+.aura-orb-activity.active {
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74,222,128,0.60);
+}
+.aura-orb-activity.idle {
+  background: #fbbf24;
+  box-shadow: 0 0 10px rgba(251,191,36,0.45);
+}
+.aura-orb-activity.away {
+  background: #94a3b8;
+  box-shadow: 0 0 10px rgba(148,163,184,0.30);
+}
+.aura-orb-activity.pomodoro-bg {
+  background: #f97316;
+  box-shadow: 0 0 12px rgba(249,115,22,0.65);
+}
+
+/* ─── Orbiting ring ───────────────────────────────────── */
+.aura-orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.10);
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Context menu (liquid glass) ─────────────────────── */
+
+.aura-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 150px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 6px;
+  background: rgba(20, 25, 55, 0.78);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    0 2px 12px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.aura-context-menu::-webkit-scrollbar {
+  width: 4px;
+}
+.aura-context-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aura-context-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.aura-context-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 450;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.aura-context-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+.aura-context-item:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.aura-context-item-danger {
+  color: rgba(255, 140, 140, 0.75);
+}
+.aura-context-item-danger:hover {
+  background: rgba(255, 60, 60, 0.12);
+  color: #ff8a8a;
+}
+
+.aura-context-divider {
+  height: 1px;
+  margin: 4px 10px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.10) 30%,
+    rgba(255, 255, 255, 0.10) 70%,
+    transparent 100%
+  );
+}
+
+.aura-ctx-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ─── Context menu: style section ────────────────────── */
+
+.aura-context-section-label {
+  padding: 4px 14px 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.30);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+.aura-ctx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.aura-ctx-dot[data-active='true'] {
+  background: #60a5fa;
+  border-color: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.50);
+}
+.aura-context-item:hover .aura-ctx-dot[data-active='false'] {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.aura-context-item-active {
+  color: #fff;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+/* ─── Hint tooltip ────────────────────────────────────── */
+.aura-orb-hint {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  color: rgba(255,255,255,0.50);
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  pointer-events: none;
+  user-select: none;
+}

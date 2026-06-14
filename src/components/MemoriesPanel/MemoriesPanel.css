@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════════════════════
+   Memories Panel — editable memory list
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Memory item ──────────────────────────────────────── */
+.mem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  transition: background 0.2s;
+  margin-bottom: 6px;
+}
+
+.mem-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ─── Memory body (clickable to edit) ──────────────────── */
+.mem-body {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.mem-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  word-break: break-word;
+  margin-bottom: 4px;
+}
+
+.mem-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Category tags ────────────────────────────────────── */
+.mem-cat-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.mem-cat-preference {
+  background: rgba(255, 180, 50, 0.15);
+  color: rgba(255, 200, 80, 0.9);
+}
+
+.mem-cat-fact {
+  background: rgba(80, 180, 255, 0.15);
+  color: rgba(120, 200, 255, 0.9);
+}
+
+.mem-cat-context {
+  background: rgba(160, 120, 255, 0.15);
+  color: rgba(180, 150, 255, 0.9);
+}
+
+.mem-cat-other {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Edit area ────────────────────────────────────────── */
+.mem-edit-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ─── Shared input styles ──────────────────────────────── */
+.mem-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.mem-input:focus {
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+.mem-textarea {
+  resize: vertical;
+  min-height: 56px;
+  line-height: 1.5;
+}
+
+.mem-select {
+  cursor: pointer;
+}
+
+.mem-select option {
+  background: #222;
+  color: #eee;
+}
+
+/* ─── Form layout ──────────────────────────────────────── */
+.mem-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mem-form-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ─── Add form ─────────────────────────────────────────── */
+.mem-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Empty state hint ─────────────────────────────────── */
+.mem-empty-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.6;
+  margin-top: 6px;
+  text-align: center;
+}

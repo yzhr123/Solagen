@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════════════════
+   Config Panel — API Settings
+   ═══════════════════════════════════════════════════════════ */
+
+.config-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.config-panel {
+  width: 260px;
+  padding: 24px 20px 20px;
+  border-radius: 20px;
+  background: rgba(20, 22, 30, 0.55);
+  backdrop-filter: blur(32px) saturate(1.6);
+  -webkit-backdrop-filter: blur(32px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.config-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.config-panel-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.3px;
+}
+
+.config-panel-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+.config-panel-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Form groups ─────────────────────────────────────── */
+.config-panel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.config-panel-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.config-panel-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  caret-color: rgba(255, 255, 255, 0.5);
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.config-panel-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.config-panel-input:focus {
+  border-color: rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* API key input wrapper (has show/hide toggle) */
+.config-panel-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.config-panel-input-wrapper .config-panel-input {
+  padding-right: 36px;
+}
+
+.config-panel-toggle-vis {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  pointer-events: auto;
+}
+
+.config-panel-toggle-vis:hover {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ─── Save button ─────────────────────────────────────── */
+.config-panel-save {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 12px;
+  border: none;
+  background: rgba(100, 180, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  pointer-events: auto;
+  margin-top: 4px;
+}
+
+.config-panel-save:hover {
+  background: rgba(100, 180, 255, 0.28);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.config-panel-save:active {
+  transform: scale(0.97);
+}

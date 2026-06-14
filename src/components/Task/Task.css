@@ -1,0 +1,272 @@
+/* ───────────────────────────────────────────────
+   Task Card — matches Pomodoro card style
+   ─────────────────────────────────────────────── */
+
+.task-card {
+  z-index: 51;
+  width: 280px;
+  padding: 16px 22px 18px;
+  border-radius: 20px;
+
+  /* glassmorphism — same as pomodoro-card */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  color: #eee;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* ─── Header ─────────────────────────────────── */
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.task-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ─── Tab bar ────────────────────────────────── */
+.task-tab-bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+.task-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+}
+.task-tab:hover {
+  color: rgba(255,255,255,0.70);
+  background: rgba(255,255,255,0.06);
+}
+.task-tab.active {
+  color: #fff;
+  background: rgba(255,255,255,0.10);
+}
+
+/* ─── Add input row ──────────────────────────── */
+.task-input-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+.task-input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: rgba(255,255,255,0.80);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.task-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+.task-input:focus {
+  border-color: rgba(96,165,250,0.50);
+  color: #fff;
+}
+.task-add-btn {
+  flex: 0 0 34px;
+  height: 34px;
+  background: rgba(96,165,250,0.65);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-add-btn:hover:not(:disabled) {
+  background: rgba(96,165,250,0.85);
+}
+.task-add-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ─── Task list ──────────────────────────────── */
+.task-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.task-empty {
+  text-align: center;
+  color: rgba(255,255,255,0.20);
+  font-size: 13px;
+  padding: 30px 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  font-size: 14px;
+  transition: background 0.10s;
+}
+.task-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+.task-item.completed {
+  opacity: 0.50;
+}
+.task-item.completed .task-title {
+  text-decoration: line-through;
+}
+
+/* ─── Delete confirmation state ──────────────── */
+.task-item.confirm-delete {
+  background: rgba(239,68,68,0.12);
+}
+.task-item.confirm-delete .task-del-btn {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+/* ─── Circle checkbox ────────────────────────── */
+.task-checkbox {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  padding: 0;
+}
+.task-checkbox:hover {
+  border-color: rgba(255,255,255,0.50);
+}
+.task-item.completed .task-checkbox {
+  background: rgba(74,222,128,0.25);
+  border-color: rgba(74,222,128,0.60);
+}
+
+.task-checkmark {
+  font-size: 11px;
+  color: #4ade80;
+  line-height: 1;
+}
+
+/* ─── Title ───────────────────────────────────── */
+.task-title {
+  flex: 1;
+  color: rgba(255,255,255,0.85);
+  word-break: break-word;
+  line-height: 1.5;
+  cursor: default;
+}
+
+/* ─── Edit input (double-click to rename) ─────── */
+.task-edit-input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(96,165,250,0.50);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  min-width: 0;
+}
+
+/* ─── Pomodoro button ──────────────────────────── */
+.task-pomo-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  font-size: 13px;
+  padding: 0 3px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.12s;
+  line-height: 1;
+  opacity: 0.40;
+}
+.task-pomo-btn:hover {
+  opacity: 1;
+  background: rgba(249,115,22,0.15);
+}
+
+/* ─── Delete button ───────────────────────────── */
+.task-del-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.15);
+  font-size: 12px;
+  padding: 2px 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.task-del-btn:hover {
+  color: #ef4444;
+  background: rgba(239,68,68,0.12);
+}
+
+/* ─── Footer ─────────────────────────────────── */
+.task-footer {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  padding-top: 2px;
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+.task-list::-webkit-scrollbar {
+  width: 3px;
+}
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.10);
+  border-radius: 2px;
+}

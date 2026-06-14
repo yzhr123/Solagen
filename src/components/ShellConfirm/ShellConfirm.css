@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════
+   Shell Confirm — dangerous command confirmation dialog
+   ═══════════════════════════════════════════════════════════ */
+
+.shell-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.shell-confirm-dialog {
+  width: 420px;
+  max-width: 90vw;
+  background: rgba(18, 22, 40, 0.92);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.50);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: shell-confirm-in 0.2s ease-out;
+}
+
+@keyframes shell-confirm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.shell-confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.shell-confirm-icon {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.shell-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shell-confirm-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.shell-confirm-command {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.shell-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.shell-confirm-btn {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  outline: none;
+}
+
+.shell-confirm-btn-cancel {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.60);
+}
+.shell-confirm-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.shell-confirm-btn-ok {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+.shell-confirm-btn-ok:hover,
+.shell-confirm-btn-ok:focus {
+  background: rgba(251, 191, 36, 0.25);
+  border-color: rgba(251, 191, 36, 0.40);
+}

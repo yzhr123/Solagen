@@ -1,0 +1,552 @@
+/* ───────────────────────────────────────────────
+   Pomodoro Timer Card — matches NotificationModal style
+   ─────────────────────────────────────────────── */
+
+/* Fixed full-viewport centering wrapper — escapes #root overflow:hidden */
+.pomodoro-fixed-center {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pomodoro-card {
+  z-index: 51;
+  width: 260px;
+  padding: 14px 20px 18px;
+  border-radius: 20px;
+
+  /* glassmorphism — same as notification-modal */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  color: #eee;
+
+  pointer-events: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.pomodoro-card:active {
+  cursor: grabbing;
+}
+
+/* ─── Header ─────────────────────────────────── */
+.pomodoro-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pomodoro-card-icon {
+  font-size: 22px;
+}
+
+.pomodoro-card-title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pomodoro-card-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.35);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.pomodoro-card-close:hover {
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.10);
+}
+
+/* ─── Mode toggle (countdown / stopwatch) ──── */
+.pomodoro-mode-toggle {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+
+.pomodoro-mode-btn {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.pomodoro-mode-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.60);
+}
+.pomodoro-mode-btn.active {
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* ─── Time row (digits + adjust on right) ───── */
+.pomodoro-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.pomodoro-adjust-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 56px;          /* match time digit height so arrows align vertically */
+}
+
+.pomodoro-adjust-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.30);
+  font-size: 12px;
+  line-height: 1;
+  padding: 1px 4px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.12s;
+  user-select: none;
+}
+.pomodoro-adjust-btn:hover {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.10);
+}
+.pomodoro-adjust-btn:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ─── Step toggle (1分 / 5分) ────────────────── */
+.pomodoro-step-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+  letter-spacing: 0.3px;
+}
+.pomodoro-step-toggle:hover {
+  color: rgba(255, 255, 255, 0.80);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+/* ─── Time (big centered digits) ─────────────── */
+.pomodoro-card-time {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  line-height: 1;
+  padding: 6px 0 2px;
+}
+
+/* ─── Progress bar ───────────────────────────── */
+.pomodoro-card-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.pomodoro-card-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+}
+
+/* ─── Status label ───────────────────────────── */
+.pomodoro-card-status {
+  font-size: 12px;
+  color: rgba(255,255,255,0.40);
+  letter-spacing: 0.3px;
+}
+
+/* ─── Action buttons (one row) ───────────────── */
+.pomodoro-card-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.pomodoro-card-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #fff;
+  text-align: center;
+}
+
+.pomodoro-card-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pomodoro-card-btn-start {
+  background: rgba(249,115,22,0.75);
+}
+.pomodoro-card-btn-start:hover:not(:disabled) {
+  background: rgba(249,115,22,0.95);
+}
+
+.pomodoro-card-btn-pause {
+  background: rgba(251,191,36,0.65);
+}
+.pomodoro-card-btn-pause:hover {
+  background: rgba(251,191,36,0.85);
+}
+
+.pomodoro-card-btn-reset {
+  background: rgba(255,255,255,0.10);
+}
+.pomodoro-card-btn-reset:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.pomodoro-card-btn-switch {
+  background: rgba(255,255,255,0.06);
+  font-size: 12px;
+}
+.pomodoro-card-btn-switch:hover {
+  background: rgba(255,255,255,0.14);
+}
+
+.pomodoro-card-btn-stop {
+  background: rgba(239,68,68,0.65);
+}
+.pomodoro-card-btn-stop:hover {
+  background: rgba(239,68,68,0.85);
+}
+
+/* ─── Tab bar ────────────────────────────────── */
+.pomodoro-tab-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pomodoro-tab {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.pomodoro-tab:hover {
+  color: rgba(255,255,255,0.70);
+  background: rgba(255,255,255,0.06);
+}
+.pomodoro-tab.active {
+  color: #fff;
+  background: rgba(255,255,255,0.10);
+}
+
+.pomodoro-tab-bar .pomodoro-card-close {
+  margin-left: auto;
+}
+
+/* ─── Tab content (framer-motion wrapper) ─────── */
+.pomodoro-tab-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* ─── Tag input (simple inline) ──────────────── */
+.pomodoro-tag-section {
+  width: 100%;
+}
+
+.pomodoro-tag-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: rgba(255,255,255,0.80);
+  font-size: 12px;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+.pomodoro-tag-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+.pomodoro-tag-input:focus {
+  border-color: rgba(249,115,22,0.50);
+  color: #fff;
+}
+
+/* ─── Stats tab — ring chart ─────────────────── */
+.pomodoro-stats-ring-wrap {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomodoro-ring-svg {
+  position: absolute;
+  inset: 0;
+}
+
+.pomodoro-ring-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.pomodoro-ring-minutes {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.pomodoro-ring-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.40);
+  letter-spacing: 0.5px;
+}
+
+/* ─── Date navigation ────────────────────────── */
+.pomodoro-date-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+}
+
+.pomodoro-date-arrow {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.30);
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 4px;
+  cursor: pointer;
+  transition: color 0.12s;
+  user-select: none;
+}
+.pomodoro-date-arrow:hover:not(:disabled) {
+  color: rgba(255,255,255,0.75);
+}
+.pomodoro-date-arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.pomodoro-date-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pomodoro-date-today {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.50);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+}
+.pomodoro-date-today:hover {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.80);
+}
+
+/* ─── Ring legend (tag colors) ───────────────── */
+.pomodoro-ring-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  width: 100%;
+}
+
+.pomodoro-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.50);
+}
+
+.pomodoro-legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.pomodoro-legend-tag {
+  color: rgba(255,255,255,0.70);
+}
+
+.pomodoro-legend-pct {
+  color: rgba(255,255,255,0.35);
+  font-size: 10px;
+}
+
+/* ─── Stats summary ──────────────────────────── */
+.pomodoro-stats-summary {
+  font-size: 12px;
+  color: rgba(255,255,255,0.40);
+  text-align: center;
+}
+
+/* ─── Session list ───────────────────────────── */
+.pomodoro-session-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.pomodoro-session-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.pomodoro-session-click {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  transition: background 0.10s;
+}
+.pomodoro-session-click:hover {
+  background: rgba(255,255,255,0.06);
+}
+.pomodoro-session-click:active {
+  background: rgba(255,255,255,0.10);
+}
+
+.pomodoro-session-tag {
+  color: rgba(255,255,255,0.90);
+  font-weight: 500;
+  min-width: 36px;
+}
+
+.pomodoro-session-duration {
+  color: rgba(255,255,255,0.50);
+  font-size: 11px;
+  flex: 1;
+}
+
+.pomodoro-session-time {
+  color: rgba(255,255,255,0.30);
+  font-size: 11px;
+}
+
+.pomodoro-session-del {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.15);
+  font-size: 11px;
+  padding: 4px 7px;
+  cursor: pointer;
+  transition: all 0.12s;
+  border-radius: 4px;
+  line-height: 1;
+}
+.pomodoro-session-del:hover {
+  color: #ef4444;
+  background: rgba(239,68,68,0.12);
+}
+
+.pomodoro-session-empty {
+  text-align: center;
+  color: rgba(255,255,255,0.20);
+  font-size: 12px;
+  padding: 20px 0;
+}
+
+/* ─── Scrollbar for session list ─────────────── */
+.pomodoro-session-list::-webkit-scrollbar {
+  width: 3px;
+}
+.pomodoro-session-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pomodoro-session-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.10);
+  border-radius: 2px;
+}

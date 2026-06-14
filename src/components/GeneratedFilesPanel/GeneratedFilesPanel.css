@@ -1,0 +1,65 @@
+/* ─── Generated files list ──────────────────────────────── */
+.gf-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.gf-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gf-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gf-name {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.80);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gf-meta {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.30);
+  margin-top: 2px;
+}
+
+.gf-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ─── Preview pane ──────────────────────────────────────── */
+.gf-preview {
+  overflow-y: auto;
+  max-height: 50vh;
+}
+.gf-preview-content {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}
+
+/* ─── Empty hint ────────────────────────────────────────── */
+.gf-empty-hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  line-height: 1.6;
+  margin-top: 4px;
+}

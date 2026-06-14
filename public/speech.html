@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>语音输入</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#d4d4dc 0%,#e2e2e8 50%,#d8d8e0 100%);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding:24px;-webkit-font-smoothing:antialiased}
+.glass{position:relative;width:100%;max-width:600px;padding:40px 36px 36px;background:rgba(225,228,235,0.25);backdrop-filter:blur(60px) saturate(1.2);-webkit-backdrop-filter:blur(60px) saturate(1.2);border-radius:36px;box-shadow:0 4px 16px rgba(0,0,0,0.04),0 24px 80px rgba(0,0,0,0.06),inset 0 1px 0 rgba(255,255,255,0.70);display:flex;flex-direction:column;gap:28px;transition:transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.35s cubic-bezier(0.25,0.46,0.45,0.94)}
+.glass:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.06),0 32px 100px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.70)}
+.glass::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent);border-radius:50%}
+.glass::after{content:"";position:absolute;bottom:-2px;left:20%;right:20%;height:4px;background:radial-gradient(ellipse,rgba(0,0,0,0.04) 0%,transparent 70%);border-radius:50%;filter:blur(2px)}
+.title{font-size:14px;font-weight:600;color:rgba(0,0,0,0.30);letter-spacing:1.2px;text-transform:uppercase;user-select:none;position:relative;z-index:1}
+textarea{width:100%;min-height:200px;padding:18px 20px;border-radius:18px;border:none;background:rgba(255,255,255,0.35);color:rgba(0,0,0,0.75);font-size:20px;font-family:inherit;line-height:1.7;resize:vertical;outline:none;transition:all 0.25s;position:relative;z-index:1;box-shadow:inset 0 1px 3px rgba(0,0,0,0.04),inset 0 0 0 1px rgba(255,255,255,0.60)}
+textarea:focus{background:rgba(255,255,255,0.55);box-shadow:inset 0 1px 4px rgba(0,0,0,0.06),0 0 0 4px rgba(0,0,0,0.03),inset 0 0 0 1px rgba(255,255,255,0.80)}
+textarea::placeholder{color:rgba(0,0,0,0.15)}
+.btn-row{display:flex;gap:12px;align-items:center;position:relative;z-index:1}
+.btn{position:relative;padding:12px 24px;border-radius:14px;border:none;font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s;outline:none;font-family:inherit;-webkit-font-smoothing:antialiased;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;left:0;right:0;height:50%;border-radius:14px 14px 0 0;pointer-events:none}
+.btn-mic{flex-shrink:0;padding:12px 32px;min-width:128px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,0.04) 0%,rgba(0,0,0,0.07) 100%);color:rgba(0,0,0,0.50);box-shadow:inset 0 1px 0 rgba(255,255,255,0.80),inset 0 -1px 0 rgba(0,0,0,0.04),0 1px 3px rgba(0,0,0,0.04)}
+.btn-mic::before{background:linear-gradient(180deg,rgba(255,255,255,0.60) 0%,transparent 100%)}
+.btn-mic:hover{background:linear-gradient(180deg,rgba(0,0,0,0.06) 0%,rgba(0,0,0,0.10) 100%);color:rgba(0,0,0,0.70);box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),inset 0 -1px 0 rgba(0,0,0,0.05),0 2px 8px rgba(0,0,0,0.06);transform:translateY(-1px)}
+.btn-mic.recording{background:linear-gradient(180deg,rgba(220,38,38,0.08) 0%,rgba(220,38,38,0.12) 100%);color:#dc2626;box-shadow:inset 0 1px 0 rgba(255,255,255,0.50),inset 0 -1px 0 rgba(220,38,38,0.06),0 0 0 4px rgba(220,38,38,0.05)}
+.btn-send{margin-left:auto;padding:12px 28px;background:linear-gradient(180deg,rgba(0,0,0,0.92) 0%,#000 100%);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15),0 2px 12px rgba(0,0,0,0.12)}
+.btn-send::before{background:linear-gradient(180deg,rgba(255,255,255,0.10) 0%,transparent 100%)}
+.btn-send:hover{background:linear-gradient(180deg,#000 0%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 24px rgba(0,0,0,0.20);transform:translateY(-1px)}
+.btn-send.sent{background:linear-gradient(180deg,rgba(34,197,94,0.92) 0%,rgba(34,197,94,0.85) 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 4px 24px rgba(34,197,94,0.22)}
+.btn-send.sent::before{background:linear-gradient(180deg,rgba(255,255,255,0.20) 0%,transparent 100%)}
+.btn-copy{background:linear-gradient(180deg,rgba(0,0,0,0.02) 0%,rgba(0,0,0,0.04) 100%);color:rgba(0,0,0,0.35);box-shadow:inset 0 1px 0 rgba(255,255,255,0.70),inset 0 -1px 0 rgba(0,0,0,0.03),0 1px 2px rgba(0,0,0,0.03)}
+.btn-copy::before{background:linear-gradient(180deg,rgba(255,255,255,0.50) 0%,transparent 100%)}
+.btn-copy:hover{background:linear-gradient(180deg,rgba(0,0,0,0.04) 0%,rgba(0,0,0,0.07) 100%);color:rgba(0,0,0,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),inset 0 -1px 0 rgba(0,0,0,0.04),0 2px 8px rgba(0,0,0,0.05);transform:translateY(-1px)}
+.btn-copy.copied{background:linear-gradient(180deg,rgba(34,197,94,0.08) 0%,rgba(34,197,94,0.12) 100%);color:#22c55e;box-shadow:inset 0 1px 0 rgba(255,255,255,0.55),0 0 0 4px rgba(34,197,94,0.05)}
+.btn-clear{background:linear-gradient(180deg,rgba(0,0,0,0.01) 0%,rgba(0,0,0,0.03) 100%);color:rgba(0,0,0,0.25);box-shadow:inset 0 1px 0 rgba(255,255,255,0.60),inset 0 -1px 0 rgba(0,0,0,0.02),0 1px 2px rgba(0,0,0,0.02)}
+.btn-clear::before{background:linear-gradient(180deg,rgba(255,255,255,0.40) 0%,transparent 100%)}
+.btn-clear:hover{background:linear-gradient(180deg,rgba(0,0,0,0.03) 0%,rgba(0,0,0,0.05) 100%);color:rgba(0,0,0,0.40);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -1px 0 rgba(0,0,0,0.03),0 2px 6px rgba(0,0,0,0.04);transform:translateY(-1px)}
+.hint{font-size:13px;color:rgba(0,0,0,0.18);text-align:center;letter-spacing:0.3px;user-select:none;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="glass"><div class="title">语音输入</div>
+<textarea id="result" placeholder="识别结果会显示在这里..."></textarea>
+<div class="btn-row">
+<button class="btn btn-mic" id="micBtn">开始录音</button>
+<button class="btn btn-clear" id="clearBtn">清除</button>
+<span style="flex:1"></span>
+<button class="btn btn-copy" id="copyBtn">复制</button>
+<button class="btn btn-send" id="sendBtn">发送</button>
+</div>
+<div class="hint">点击录音 - 说话 - 停止后自动复制 - 发送或粘贴使用</div>
+</div>
+<script>
+var m=document.getElementById("micBtn"),cp=document.getElementById("copyBtn"),sd=document.getElementById("sendBtn"),cl=document.getElementById("clearBtn"),ta=document.getElementById("result"),rec=null,ing=false,anc="";
+m.onclick=function(){if(ing){rec&&rec.stop();return}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){ta.value="\u6b64\u6d4f\u89c8\u5668\u4e0d\u652f\u6301\u8bed\u97f3\u8bc6\u522b\uff0c\u8bf7\u4f7f\u7528 Chrome \u6216 Edge";return}
+anc=ta.value;rec=new SR;rec.lang="zh-CN";rec.interimResults=true;rec.continuous=true
+rec.onresult=function(e){var f="",t="";for(var i=e.resultIndex;i<e.results.length;i++){e.results[i].isFinal?f+=e.results[i][0].transcript:t+=e.results[i][0].transcript}
+if(f)anc+=f;ta.value=anc+t}
+rec.onerror=function(){st()};rec.onend=function(){st();ac()}
+rec.start();ing=true;m.textContent="\u505c\u6b62\u5f55\u97f3";m.classList.add("recording")}
+function st(){ing=false;m.textContent="\u5f00\u59cb\u5f55\u97f3";m.classList.remove("recording")}
+function ac(){if(ta.value){navigator.clipboard.writeText(ta.value).catch(function(){});cp.textContent="\u5df2\u590d\u5236";cp.classList.add("copied");setTimeout(function(){cp.textContent="\u590d\u5236";cp.classList.remove("copied")},2000)}}
+cp.onclick=async function(){if(!ta.value)return;try{await navigator.clipboard.writeText(ta.value);cp.textContent="\u5df2\u590d\u5236";cp.classList.add("copied");setTimeout(function(){cp.textContent="\u590d\u5236";cp.classList.remove("copied")},2000)}catch(e){ta.select();document.execCommand("copy")}}
+sd.onclick=async function(){var t=ta.value.trim();if(!t)return;try{await fetch("http://127.0.0.1:18789/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});sd.textContent="\u5df2\u53d1\u9001";sd.classList.add("sent");setTimeout(function(){sd.textContent="\u53d1\u9001";sd.classList.remove("sent")},2000)}catch(e){sd.textContent="\u53d1\u9001\u5931\u8d25";setTimeout(function(){sd.textContent="\u53d1\u9001";sd.classList.remove("sent")},2000)}}
+cl.onclick=function(){ta.value="";anc="";ta.focus()}
+</script>
+</body>
+</html>

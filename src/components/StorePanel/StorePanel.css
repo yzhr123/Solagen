@@ -1,0 +1,73 @@
+/* ─── Store Panel ─────────────────────────────────────────── */
+.sp-panel {
+  flex: 1; display: flex; flex-direction: column; padding: 20px; gap: 16px; overflow-y: auto;
+}
+.sp-header { display: flex; align-items: center; gap: 12px; }
+.sp-title { font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.80); flex: 1; }
+.sp-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.20); font-size: 14px; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.sp-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.sp-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.sp-card-green { background: rgba(74,222,128,0.06); border-color: rgba(74,222,128,0.12); }
+.sp-card-green:hover { background: rgba(74,222,128,0.10); border-color: rgba(74,222,128,0.20); }
+.sp-card-orange { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.12); }
+.sp-card-orange:hover { background: rgba(251,191,36,0.10); border-color: rgba(251,191,36,0.20); }
+.sp-card-red { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.12); }
+.sp-card-red:hover { background: rgba(239,68,68,0.10); border-color: rgba(239,68,68,0.20); }
+.sp-card-icon { font-size: 32px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.sp-card-img { object-fit: contain; border-radius: 6px; }
+.sp-icon-preview { display: flex; align-items: center; }
+.sp-card-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.80); overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
+.sp-card-desc { font-size: 10px; color: rgba(255,255,255,0.30); overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
+.sp-card-cat { font-size: 9px; color: rgba(255,255,255,0.20); padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.04); }
+
+/* ── Detail ── */
+.sp-detail { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px; overflow-y: auto; }
+.sp-detail-header { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sp-detail-icon { font-size: 56px; }
+.sp-detail-name { font-size: 22px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.sp-detail-cat { font-size: 11px; color: rgba(255,255,255,0.30); padding: 3px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); }
+.sp-detail-desc { font-size: 14px; color: rgba(255,255,255,0.50); text-align: center; max-width: 400px; line-height: 1.5; }
+.sp-detail-path { font-size: 11px; color: rgba(255,255,255,0.20); word-break: break-all; text-align: center; max-width: 400px; }
+
+/* ── Form ── */
+.sp-form { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; overflow-y: auto; }
+.sp-form-title { font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.70); margin-bottom: 4px; }
+.sp-form-row { display: flex; gap: 8px; }
+.sp-form-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.sp-input {
+  width: 100%; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  background: rgba(0,0,0,0.20); color: rgba(255,255,255,0.75); font-size: 13px; font-family: inherit; outline: none;
+}
+.sp-input:focus { border-color: rgba(255,255,255,0.18); background: rgba(0,0,0,0.30); }
+.sp-textarea { resize: vertical; min-height: 60px; }
+.sp-select {
+  padding: 8px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  background: rgba(0,0,0,0.20); color: rgba(255,255,255,0.70); font-size: 13px; font-family: inherit; outline: none;
+}
+
+/* ── Buttons ── */
+.sp-btn {
+  padding: 7px 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.55); font-size: 12px; cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.sp-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); }
+.sp-btn-primary { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.70); border-color: rgba(255,255,255,0.12); }
+.sp-btn-primary:hover { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85); }
+.sp-btn-danger:hover { background: rgba(239,68,68,0.12); color: #ef4444; border-color: rgba(239,68,68,0.20); }
+
+/* ── Color picker ── */
+.sp-color-label { font-size: 12px; color: rgba(255,255,255,0.35); margin-right: 4px; }
+.sp-color-btn { padding: 5px 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.45); font-size: 11px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.sp-color-btn.active { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.75); }
+.sp-color-green { background: rgba(74,222,128,0.08); color: #4ade80; border-color: rgba(74,222,128,0.15); }
+.sp-color-green.active { background: rgba(74,222,128,0.15); border-color: rgba(74,222,128,0.30); }
+.sp-color-orange { background: rgba(251,191,36,0.08); color: #fbbf24; border-color: rgba(251,191,36,0.15); }
+.sp-color-orange.active { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.30); }
+.sp-color-red { background: rgba(239,68,68,0.08); color: #ef4444; border-color: rgba(239,68,68,0.15); }
+.sp-color-red.active { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.30); }

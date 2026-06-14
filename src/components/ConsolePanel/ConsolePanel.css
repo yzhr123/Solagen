@@ -1,0 +1,318 @@
+/* ─── Floating card (no overlay, sits in transparent window) ─── */
+.console-panel-full {
+  position: fixed;
+  inset: 10px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  pointer-events: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(15, 20, 45, 0.70);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+}
+
+/* ─── Header (draggable) ──────────────────────────────── */
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.console-header:active {
+  cursor: grabbing;
+}
+.console-header-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+.console-header-actions {
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+}
+.console-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  transition: color 0.2s, background 0.2s;
+  pointer-events: auto;
+}
+.console-btn:hover {
+  color: rgba(255, 255, 255, 0.80);
+  background: rgba(255, 255, 255, 0.10);
+}
+.console-btn.primary {
+  background: rgba(96, 165, 250, 0.20);
+  color: rgba(255, 255, 255, 0.80);
+}
+.console-btn.primary:hover {
+  background: rgba(96, 165, 250, 0.30);
+}
+
+/* ─── Conversation list ───────────────────────────────── */
+.console-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 8px;
+  pointer-events: auto;
+}
+.console-list::-webkit-scrollbar {
+  width: 3px;
+}
+.console-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.console-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+.console-conv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 3px;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+  pointer-events: auto;
+}
+.console-conv-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.console-conv-item.active {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.18);
+}
+.console-conv-info {
+  min-width: 0;
+  flex: 1;
+  pointer-events: none;
+}
+.console-conv-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.80);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.console-conv-meta {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.console-conv-del {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.50);
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+.console-conv-del:hover {
+  color: rgba(239, 68, 68, 0.85);
+  background: rgba(239, 68, 68, 0.10);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.console-conv-open:hover,
+.console-conv-item:hover .console-conv-open:hover {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.10);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+/* ─── Empty state ─────────────────────────────────────── */
+.console-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.30);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  user-select: none;
+}
+.console-empty-icon {
+  font-size: 32px;
+  opacity: 0.4;
+}
+
+/* ─── Tab bar ─────────────────────────────────────────── */
+.console-tabs {
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0 8px;
+}
+.console-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 8px 0 6px;
+  font-size: 11px;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  pointer-events: auto;
+}
+.console-tab:hover {
+  color: rgba(255, 255, 255, 0.60);
+}
+.console-tab.active {
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(96, 165, 250, 0.60);
+}
+
+/* ─── List header ─────────────────────────────────────── */
+.console-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 6px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.30);
+  letter-spacing: 0.3px;
+}
+.console-list-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ─── Schedule form ───────────────────────────────────── */
+.sched-form {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sched-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.80);
+  outline: none;
+  transition: border-color 0.2s;
+  pointer-events: auto;
+}
+.sched-input:focus {
+  border-color: rgba(96, 165, 250, 0.40);
+}
+.sched-input::placeholder {
+  color: rgba(255, 255, 255, 0.20);
+}
+.sched-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.sched-date { flex: 1; }
+.sched-time { width: 90px; }
+.sched-select {
+  flex: 1;
+  cursor: pointer;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+.sched-form-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* ─── Schedule items ──────────────────────────────────── */
+.sched-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+  pointer-events: auto;
+}
+.sched-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.sched-disabled {
+  opacity: 0.40;
+}
+.sched-info {
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sched-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.80);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sched-meta {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 2px;
+}
+.sched-status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sched-status.active {
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.50);
+}
+.sched-status.overdue {
+  background: #fbbf24;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.50);
+}
+.sched-status.disabled {
+  background: rgba(255, 255, 255, 0.15);
+}

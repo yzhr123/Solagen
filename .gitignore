@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+.DS_Store
+*.log
+data/
+.omo/
+**/.env*
+.env
+.env.local
+release/
+*.local
